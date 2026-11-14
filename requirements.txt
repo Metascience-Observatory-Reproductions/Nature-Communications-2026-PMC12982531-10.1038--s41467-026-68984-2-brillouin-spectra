@@ -1,0 +1,2 @@
+numpy
+openpyxl  # only for scan_other_sheets.py

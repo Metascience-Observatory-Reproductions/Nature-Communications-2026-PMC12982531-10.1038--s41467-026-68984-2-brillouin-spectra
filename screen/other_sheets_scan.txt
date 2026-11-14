@@ -1,0 +1,23 @@
+12 sheets, 4515 windows of 20 cells tested against u, z and the trailing 3-mean of u
+windows with |r| > 0.98 (sheet, column, first sheet row, stream, stream offset, r; for m3 the offset is that of the first u in the first 3-mean):
+   ('Figure1', 'B', 45, 'm3', 4, 1.0)
+   ('Figure1', 'B', 50, 'm3', 9, 1.0)
+   ('Figure1', 'B', 55, 'm3', 14, 1.0)
+   ('Figure1', 'B', 60, 'm3', 19, 1.0)
+   ('Figure1', 'B', 65, 'm3', 24, 1.0)
+   ('Figure1', 'B', 70, 'm3', 29, 1.0)
+   ('Figure1', 'B', 75, 'm3', 34, 1.0)
+   ('Figure1', 'B', 80, 'm3', 39, 1.0)
+   ('Figure1', 'C', 50, 'u', 65, 1.0)
+   ('Figure1', 'C', 55, 'u', 70, 1.0)
+   ('Figure1', 'C', 60, 'u', 75, 1.0)
+   ('Figure1', 'C', 65, 'u', 80, 1.0)
+   ('Figure1', 'C', 70, 'u', 85, 1.0)
+   ('Figure1', 'C', 75, 'u', 90, 1.0)
+   ('Figure1', 'D', 60, 'u', 116, 1.0)
+   ('Figure1', 'D', 65, 'u', 121, 1.0)
+   ('Figure1', 'D', 70, 'u', 126, 1.0)
+   ('Figure1', 'D', 75, 'u', 131, 1.0)
+   ('Figure1', 'D', 80, 'u', 136, 1.0)
+   ('Figure1', 'D', 85, 'u', 141, 1.0)
+20 windows; sheets other than Figure1: none
