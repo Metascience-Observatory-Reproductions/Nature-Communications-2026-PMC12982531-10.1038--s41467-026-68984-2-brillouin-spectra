@@ -6,7 +6,7 @@
 - The recipe is one program that draws in order, with no gaps: 65 draws, then 47, then 49 (stream positions 0-160). Column C is `70 + 230*u`, column D is `310 + 730*u`, and column B is a trailing 3-point mean of `1 + 59*u`.
 - The paper presents Figure 1B as Brillouin spectra of a cell: "Brillouin spectra (right) show the presence of drifts that irremediably alter the data (red stripes in the image, i.e., yellow and orange Brillouin spectra on the right) and cause Rayleigh spillover, saturating camera signal." It does not say any of the values were simulated.
 - The matched cells are the flat baseline between the spectral peaks (10.9-20.4 GHz in total). In the same columns, every cell outside these stretches lies on a coarse grid (multiples of 1/2, or 1/6 for column B). Not one cell inside a stretch does.
-- The three traces plotted in panel 1B have peaks at the positions of the sheet's columns, so the panel appears to be drawn from these columns. That is a visual comparison only (see "Open checks").
+- The published panel 1B does not plot these 159 values. Its markers there differ from the Source Data by up to 612 AU and instead match **the same recipe on later draws of the same stream** (positions 2878-3038), all 159 within 4.5 AU. Away from the baseline the markers agree with the file (see "Figure 1B compared with the Source Data").
 
 ## Paper
 
@@ -19,7 +19,7 @@ Findings discussed in this README file are presented for informational purposes 
 
 ## Dataset
 
-The values are in the Source Data file (`41467_2026_68984_MOESM6_ESM.xlsx`), sheet `Figure1`, block "Figure 1B": a frequency column (A) and three `Intensity [AU]` columns (B, C, D), sheet rows 5-140. They appear to be the three traces of panel 1B (blue, orange, yellow), each a spectrum over about 5-24 GHz. (The sheet's other block, "Figure 1C", columns J-L, is not matched.) The paper says:
+The values are in the Source Data file (`41467_2026_68984_MOESM6_ESM.xlsx`), sheet `Figure1`, block "Figure 1B": a frequency column (A) and three `Intensity [AU]` columns (B, C, D), sheet rows 5-140. They are the three traces of panel 1B (blue circles, orange squares, yellow triangles), each a spectrum over about 5-24 GHz, except that the panel shows other values in the matched baseline stretches (see "Figure 1B compared with the Source Data"). (The sheet's other block, "Figure 1C", columns J-L, is not matched.) The paper says:
 
 - Figure 1 legend, panel B: "SK-N-BE cell imaged with fluorescence (HOECHST-stained nucleus in blue, GFP tagged TDP-43 protein in green), brightfield and Brillouin microscopy. Brillouin spectra (right) show the presence of drifts that irremediably alter the data (red stripes in the image, i.e., yellow and orange Brillouin spectra on the right) and cause Rayleigh spillover, saturating camera signal." The legend continues: "These experiments were repeated several times with consistent results." and ends "Source data are provided as Source Data file."
 - Introduction: "Brillouin imaging was affected by pronounced spectral drifts, which either distorted the spectra (orange trace, right panel) or caused Rayleigh line spillover (yellow trace), leading to signal saturation and rendering the dataset unusable."
@@ -80,13 +80,37 @@ Source Data, sheet `Figure1`, Figure 1B block, rounded to 3 decimals. "–" mean
 <tr><td>105</td><td>20.376</td><td>203.688</td><td>–</td><td>-148.000</td><td>–</td><td>423.000</td><td>–</td></tr>
 </table>
 
+## Figure 1B compared with the Source Data
+
+Panel 1B is a vector figure with 135 markers per trace, one for each of sheet rows 5-139. `make_overlays.py` reads their heights from the PDF, calibrated on the axis ticks only, and compares them with the sheet and with the generator. The tolerance is 4.5 AU, about 0.016 pt on the page. The numbers are in `figure_comparison.csv`.
+
+| trace | matched cells | markers within 4.5 AU of the Source Data (largest difference) | markers within 4.5 AU of the later draws (largest difference) | stream positions in the figure | next-best start position: largest difference |
+|---|---|---|---|---|---|
+| column B, circles | 63 | 13 (24.6 AU) | 63 (3.4 AU) | 2878-2942 | 18 AU |
+| column C, squares | 47 | 1 (208.7 AU) | 47 (4.1 AU) | 2943-2989 | 135 AU |
+| column D, triangles | 49 | 0 (612.1 AU) | 49 (4.3 AU) | 2990-3038 | 455 AU |
+
+- **Baseline.** The plotted values follow the recipe under "Finding" with the same ranges, stretch lengths and order, on consecutive draws that start at position 2878 instead of 0. The last column of the table gives the best fit among all other start positions from 0 to 19,000. Column B has a narrow range (1-60 before averaging), so a few of its markers lie near the file's values by chance.
+- **Rest of the spectra.** All 242 markers outside the matched stretches and the column B edge cells agree with the Source Data within 4.5 AU.
+- **Edge cells of column B.** The markers at rows 39, 40 and 104 differ from the file by 16, 33 and 13 AU (row 105: 1 AU). With the later draws and the raw values inferred in `checks.py` item 3, the recipe gives all four within 2 AU.
+
+These are plotted points read from the PDF, so they are not part of the 159 reproduced cells, which are values in the file.
+
+## Figure overlays
+
+Grey outlines: the published markers. Red `+`: the generator's values at stream positions 2878-3038.
+
+![Fig. 1B: 159 of 159 baseline markers match later draws of the same stream](overlays/figure_1B_overlay.png)
+
+Fig. 1B of Testi et al. 2026 (CC BY 4.0), faded, with a red box added; below it, the boxed stretch replotted with the generated values.
+
 ## Supporting observations (`python checks.py`)
 
 1. **Rounding grid.** Outside the matched stretches, all 69 cells of column B (outside rows 39-105) lie on multiples of 1/6, and all 89 of column C and all 87 of column D (outside the stretches) lie on multiples of 1/2. Inside, 0 of 67, 0 of 47 and 0 of 49 do.
 2. **Geometry.** The stretches cover 10.92-20.38 GHz (B), 12.66-19.23 GHz (C) and 13.59-20.25 GHz (D). All three overlap on rows 56-96, between the peaks near 7-9 GHz and 22-23 GHz.
 3. **Column B edge cells.** Inferred raw values 289, 268.5, 120, -97.5 and 147 (rows 104, 105, 38, 37, 36) are all multiples of 0.5.
 4. **Negative values.** Outside the stretches column C has 15 negative cells (minimum -345) and column D has 6 (minimum -267.5). Inside the stretches there are none (minimum 72.7 and 313.4).
-5. **Peaks.** Column B peaks at 7.42 and 22.42 GHz; column C near 8.78 and 23.00; column D near 9.62 and 23.78 GHz, with its first three cells at 20000. This matches the three traces drawn in panel 1B (peak positions read by eye from the PDF).
+5. **Peaks.** Column B peaks at 7.42 and 22.42 GHz; column C near 8.78 and 23.00; column D near 9.62 and 23.78 GHz, with its first three cells at 20000. This matches the three traces drawn in panel 1B.
 6. **Other sheets.** `scan_other_sheets.py` correlated 4,515 windows of 20 cells from all 12 sheets with the generator's uniform stream, its normal stream and the trailing 3-mean of the uniform stream (stream positions 0-1199, seed 5489). Only the windows in Figure1 columns B, C and D matched (|r| above 0.98); output in `screen/other_sheets_scan.txt`. The screen that found this paper tested 1,352 sequences from this workbook and listed only the stretches of columns C and D.
 
 ## Not explained
@@ -94,13 +118,13 @@ Source Data, sheet `Figure1`, Figure 1B block, rounded to 3 decimals. "–" mean
 - **Column B rows 39, 40, 104, 105** agree with the recipe only given raw values that are not in the file (see above).
 - **Everything outside the stretches** (the Figure1 rows 5-38 and 106-140 of B, C and D, columns J-L, and all other sheets) was not matched by the screen, and the windows of seed 5489 tested in `screen/other_sheets_scan.txt` did not match either. In Figure1 these cells sit on the coarse grids of `checks.py` item 1.
 - **Why only these cells.** The matched cells are the baseline between the peaks, not the peaks. The stretches start at different rows in the three columns (39, 50, 56), and the draw counts (65, 47, 49) are the stretch lengths. The files do not say why those cells hold generated numbers: a placeholder, a stand-in for a flat stretch of noise, or something else.
+- **Why the figure and the file differ.** Both hold output of the same recipe and stream, from different positions. The files do not say why, or what the draws between positions 160 and 2878 were used for.
 - **Column B's smoothing.** The other two columns are not smoothed. Why column B is a 3-point mean is not known.
 - **Other statistics.** Figure 1B has no reported summary statistics, so there was nothing to recompute.
 
 ## Open checks
 
 - Compare with the Figshare deposit (10.6084/m9.figshare.30316738) and the Zenodo code (10.5281/zenodo.18187110) cited by the paper. I did not download them (outside the permitted open-access sources for this task).
-- Replot columns B-D and compare with the printed panel 1B at full resolution, to see whether the matched stretch is what is drawn. On the plot's axis (up to about 2×10^4) values below 1,040 sit close to zero, so this needs a careful overlay.
 - Look for an earlier version (bioRxiv or similar) of the same figure; none was checked.
 - Ask whether the baseline cells were deliberately replaced, and why.
 
@@ -164,8 +188,11 @@ cover the rest of the reproduction.
 | `replay.m`, `mt19937_seed5489_state.txt` | the same in MATLAB / GNU Octave |
 | `compare.csv` | published, generated, diff for sheet rows 39-105 |
 | `checks.py` | checks that need no generator |
+| `make_overlays.py`, `overlays/figure_1B_overlay.png` | reads the markers of Fig. 1B from the PDF, compares them with the Source Data and the generator, and draws the overlay |
+| `fetch_sources.py` | downloads the published files the figure scripts read into `sources/`; they call it themselves |
+| `figure_comparison.csv` | the counts and largest differences per trace, written by `make_overlays.py` |
 | `scan_other_sheets.py`, `screen/other_sheets_scan.txt` | search of all 12 sheets for the same stream (needs `sources/` and openpyxl) |
-| `requirements.txt` | `numpy` (`openpyxl` for the scan only) |
+| `requirements.txt` | `numpy` (`pymupdf` and `matplotlib` for `make_overlays.py`, `openpyxl` for the scan only) |
 | `rngdetect_replay_kit/` | the `rngdetect` replay kit: `published_values.csv` (each matched value with its sheet and cell), `replay.py`, `replay.m` (MATLAB/Octave), and the `compare.csv` they write |
 
 ## Run
@@ -174,6 +201,7 @@ cover the rest of the reproduction.
 pip install -r requirements.txt
 python replay.py
 python checks.py
+python make_overlays.py   # first downloads what it reads into sources/ (fetch_sources.py)
 octave --no-gui --quiet replay.m
 cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```

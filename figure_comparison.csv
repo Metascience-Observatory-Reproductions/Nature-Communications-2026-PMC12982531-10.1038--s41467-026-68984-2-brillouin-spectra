@@ -1,0 +1,4 @@
+trace,reproduced_cells,within_tol_of_source_data,max_abs_diff_source_data,within_tol_of_later_draws,max_abs_diff_later_draws,later_draws,best_start,next_best_start,next_best_max_abs_diff,other_cells,other_within_tol_of_source_data,other_max_abs_diff_source_data
+B,63,13,24.6,63,3.4,2878-2942,2878,10159,18,68,68,3.7
+C,47,1,208.7,47,4.1,2943-2989,2943,14683,135,88,88,4.2
+D,49,0,612.1,49,4.3,2990-3038,2990,4121,455,86,86,4.5

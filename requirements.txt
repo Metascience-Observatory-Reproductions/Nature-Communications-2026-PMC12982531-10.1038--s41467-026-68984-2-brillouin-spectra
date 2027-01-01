@@ -1,2 +1,4 @@
 numpy
+pymupdf  # only for make_overlays.py
+matplotlib  # only for make_overlays.py
 openpyxl  # only for scan_other_sheets.py
