@@ -6,7 +6,7 @@
 - The recipe is one program that draws in order, with no gaps: 65 draws, then 47, then 49 (stream positions 0-160). Column C is `70 + 230*u`, column D is `310 + 730*u`, and column B is a trailing 3-point mean of `1 + 59*u`.
 - The paper presents Figure 1B as Brillouin spectra of a cell: "Brillouin spectra (right) show the presence of drifts that irremediably alter the data (red stripes in the image, i.e., yellow and orange Brillouin spectra on the right) and cause Rayleigh spillover, saturating camera signal." It does not say any of the values were simulated.
 - The matched cells are the flat baseline between the spectral peaks (10.9-20.4 GHz in total). In the same columns, every cell outside these stretches lies on a coarse grid (multiples of 1/2, or 1/6 for column B). Not one cell inside a stretch does.
-- The published panel 1B does not plot these 159 values. Its markers there differ from the Source Data by up to 612 AU and instead match **the same recipe on later draws of the same stream** (positions 2878-3038), all 159 within 4.5 AU. Away from the baseline the markers agree with the file (see "Figure 1B compared with the Source Data").
+- The published panel 1B does not plot these 159 values. Its markers there differ from the Source Data by up to 612 AU and instead match **the same recipe on later draws of the same stream** (positions 2878-3038), all 159 within 4.5 AU. Away from the baseline the markers agree with the file (see [the comparison](#figure-1b-compared-with-the-source-data)).
 
 ## Paper
 
@@ -19,7 +19,7 @@ Findings discussed in this README file are presented for informational purposes 
 
 ## Dataset
 
-The values are in the Source Data file (`41467_2026_68984_MOESM6_ESM.xlsx`), sheet `Figure1`, block "Figure 1B": a frequency column (A) and three `Intensity [AU]` columns (B, C, D), sheet rows 5-140. They are the three traces of panel 1B (blue circles, orange squares, yellow triangles), each a spectrum over about 5-24 GHz, except that the panel shows other values in the matched baseline stretches (see "Figure 1B compared with the Source Data"). (The sheet's other block, "Figure 1C", columns J-L, is not matched.) The paper says:
+The values are in the Source Data file (`41467_2026_68984_MOESM6_ESM.xlsx`), sheet `Figure1`, block "Figure 1B": a frequency column (A) and three `Intensity [AU]` columns (B, C, D), sheet rows 5-140. They are the three traces of panel 1B (blue circles, orange squares, yellow triangles), each a spectrum over about 5-24 GHz, except that the panel shows other values in the matched baseline stretches (see [the comparison](#figure-1b-compared-with-the-source-data)). (The sheet's other block, "Figure 1C", columns J-L, is not matched.) The paper says:
 
 - Figure 1 legend, panel B: "SK-N-BE cell imaged with fluorescence (HOECHST-stained nucleus in blue, GFP tagged TDP-43 protein in green), brightfield and Brillouin microscopy. Brillouin spectra (right) show the presence of drifts that irremediably alter the data (red stripes in the image, i.e., yellow and orange Brillouin spectra on the right) and cause Rayleigh spillover, saturating camera signal." The legend continues: "These experiments were repeated several times with consistent results." and ends "Source data are provided as Source Data file."
 - Introduction: "Brillouin imaging was affected by pronounced spectral drifts, which either distorted the spectra (orange trace, right panel) or caused Rayleigh line spillover (yellow trace), leading to signal saturation and rendering the dataset unusable."
